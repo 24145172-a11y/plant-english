@@ -102,13 +102,14 @@ function render(){
  (w.term.toLocaleLowerCase().includes(q)||w.meaning.toLocaleLowerCase("vi").includes(q)));
  $("#list").innerHTML=arr.length?arr.map(w=>`<article class="card">
   <div class="termrow"><div><h2 class="term">${w.term}</h2><p class="meaning">${w.meaning}</p></div><span class="category">${w.cat}</span></div>
-  <div class="actions"><button class="btn ${learned.has(w.id)?'saved':''}" data-learn="${w.id}">${learned.has(w.id)?'✓ Đã học':'Đánh dấu đã học'}</button><button class="btn secondary ${saved.has(w.id)?'saved':''}" data-save="${w.id}">${saved.has(w.id)?'★ Đã lưu':'☆ Yêu thích'}</button></div>
+  <div class="actions"><button class="btn secondary" data-speak="${w.id}">🔊 Phát âm</button><button class="btn ${learned.has(w.id)?'saved':''}" data-learn="${w.id}">${learned.has(w.id)?'✓ Đã học':'Đánh dấu đã học'}</button><button class="btn secondary ${saved.has(w.id)?'saved':''}" data-save="${w.id}">${saved.has(w.id)?'★ Đã lưu':'☆ Yêu thích'}</button></div>
  </article>`).join(""):'<div class="empty">Không tìm thấy từ vựng phù hợp.</div>';
 }
 $("#search").addEventListener("input",render);
 $("#filters").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(b){category=b.dataset.cat;render();}});
 $("#list").addEventListener("click",e=>{
- let l=e.target.closest("[data-learn]"),s=e.target.closest("[data-save]");
+ let p=e.target.closest("[data-speak]"),l=e.target.closest("[data-learn]"),s=e.target.closest("[data-save]");
+ if(p){const w=words.find(x=>x.id===+p.dataset.speak);if(w&&"speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.term);u.lang="en-US";speechSynthesis.speak(u);}else{alert("Trình duyệt này chưa hỗ trợ phát âm.");}}
  if(l){let id=+l.dataset.learn;learned.has(id)?learned.delete(id):learned.add(id);persist();render();}
  if(s){let id=+s.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);persist();render();}
 });
