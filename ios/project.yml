@@ -1,0 +1,35 @@
+name: PlantEnglish
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  PlantEnglish:
+    type: application
+    platform: iOS
+    sources:
+      - path: PlantEnglishApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.plantenglish.app
+        PRODUCT_NAME: PlantEnglish
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Plant English
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: PlantEnglishWidget
+        embed: true
+  PlantEnglishWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PlantEnglishWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.plantenglish.app.widget
+        PRODUCT_NAME: PlantEnglishWidget
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: PlantEnglishWidget/Info.plist
+        SKIP_INSTALL: YES
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
